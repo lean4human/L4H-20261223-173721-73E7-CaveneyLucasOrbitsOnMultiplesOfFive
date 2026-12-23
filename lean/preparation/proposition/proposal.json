@@ -1,0 +1,135 @@
+{
+  "clauses": [
+    {
+      "excerpt": "minimal Lucas representation",
+      "id": "weights",
+      "lean_fragment": "(fun v : ℕ × ℕ => (v.2, v.1 + v.2))^[i] (2, 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "minimal Lucas representation (A130310)",
+      "id": "greedy",
+      "lean_fragment": "Nat.findGreatest (fun j => caveneyLucas j ≤ x) x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A130310(n)",
+      "id": "small",
+      "lean_fragment": "| _ + 1, 2 => [0]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "removing the final 0",
+      "id": "zero",
+      "lean_fragment": "if 0 ∈ digits then none",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "removing the final 0 of A130310(n)",
+      "id": "shift",
+      "lean_fragment": "digits.map (fun j => j - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Lucas-even (A399305)",
+      "id": "valid",
+      "lean_fragment": "if caveneyDigits y = moved then some y else none",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Lucas-odd (A399306), then a(n)=2*n",
+      "id": "double",
+      "lean_fragment": "(caveneyShift x).getD (2 * x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every positive multiple of 5",
+      "id": "domain",
+      "lean_fragment": "∀ n : ℕ, 0 < n → 5 ∣ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Under repeated iteration",
+      "id": "orbit",
+      "lean_fragment": "∃ t : ℕ, caveneyStep^[t] n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "cycle 5, 10, 5",
+      "id": "short",
+      "lean_fragment": "caveneyStep^[t] n = 5",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "long cycle of 70 (A399308)",
+      "id": "long",
+      "lean_fragment": "caveneyStep^[t] n = 70",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-441364bfcd3ec1005b5800c83d6d716578913c3d",
+  "reading": {
+    "en": {
+      "contribution": "This branch asks for eventual entry for every positive multiple of five, without a cutoff on starting values or periods.",
+      "credit": "Geoffrey Caveney proposed this conjecture in A399308 and restated it in A399721. In Open Math Agents, the finite check by ddanila for the reduction by wesleyfei1 covers starts through twenty thousand. Oceanswave and Zjjj10 contributed results on larger finite ranges and short periods for a scaled map. Boundedness and the remaining cycles are unresolved there.",
+      "motivation": "Can a positive multiple of five follow an orbit that never visits five or seventy?",
+      "statement": "Let $L_0=2$, $L_1=1$ and $L_{i+2}=L_{i+1}+L_i$. Write a positive integer $n$ as a sum of Lucas numbers by repeatedly subtracting the largest Lucas number at most the remainder. Its word $w(n)$ has a one in each chosen position $i$, counted from zero at the right, and zeros elsewhere, with no leading zeros. Thus $w(1)=10$ and $w(2)=1$.\n\nIf $w(n)$ ends in zero and deleting that last zero gives the greedy word $w(m)$ of a positive integer $m$, put $F(n)=m$. In every other case put $F(n)=2n$.\n\nFor every positive integer $n$ with $5\\mid n$, is there a nonnegative integer $t$ such that\n$$F^{t}(n)\\in\\{5,70\\}?$$\nHere $F^t$ denotes iteration and $F^0(n)=n$. The two targets lie on the short cycle $5,10,5$ and the cycle of period $122$ through $70$, respectively.",
+      "title": "Lucas–Collatz orbits starting at multiples of five"
+    },
+    "zh": {
+      "contribution": "这一问要求所有五的正倍数最终进入指定循环，不限制起点大小或周期。",
+      "credit": "Geoffrey Caveney 在 A399308 提出猜想，在 A399721 再次陈述。Open Math Agents 中，ddanila 为 wesleyfei1 的归约给出前两万个起点的有限验证。Oceanswave 和 Zjjj10 对缩放后的映射给出更大有限范围和短周期的结果。该库仍未解决有界性和余下的周期问题。",
+      "motivation": "五的正倍数能否产生永远不经过五或七十的轨道？",
+      "statement": "令 $L_0=2$，$L_1=1$，$L_{i+2}=L_{i+1}+L_i$。对正整数 $n$，每次从余数中减去不超过它的最大卢卡斯数，直到余数为零。最右边是第零位，往左依次为第一位、第二位等，选到 $L_i$ 就在第 $i$ 位写一，其余位写零，省略前导零。记所得数码串为 $w(n)$。例如 $w(1)=10$，$w(2)=1$。\n\n若 $w(n)$ 以零结尾，且删去末尾一个零后恰好得到某个正整数 $m$ 的贪心表示 $w(m)$，令 $F(n)=m$。其余情形令 $F(n)=2n$。\n\n对每个满足 $5\\mid n$ 的正整数 $n$，是否都存在非负整数 $t$ 使得\n$$F^{t}(n)\\in\\{5,70\\}?$$\n这里 $F^t$ 表示迭代，$F^0(n)=n$。两个目标分别在短循环 $5,10,5$ 和经过 $70$ 的周期为 $122$ 的循环中。",
+      "title": "从五的正倍数出发，卢卡斯–科拉兹轨道一定经过五或七十吗？"
+    }
+  },
+  "repository": "lean4human/L4H-20261223-173721-73E7-CaveneyLucasOrbitsOnMultiplesOfFive",
+  "review_scope": {
+    "boundary_cases": "Entering a cycle entails eventually visiting its named member. The period refers to the full cycle. The named member is a value.",
+    "correspondence": {
+      "conclusion": "An iterate equals five or seventy.",
+      "correspondence": "The positive weights increase from index two onward. Remainders one and two are handled directly. For a remainder x of at least three no index larger than x can qualify, since the Lucas weight at index j is at least j for positive j by the recurrence. At most n positive subtractions are needed. Occupied indices are stored from largest to smallest. Index zero forbids deletion. Otherwise the shifted list is compared with the greedy indices of its value. Entering a cycle entails eventually visiting its named member. The period refers to the full cycle. The named member is a value.",
+      "definitions": "The word uses Lucas weights. A final zero may be removed only when the shortened word is itself the greedy representation of its value.",
+      "hypotheses": "Positive multiples of five, excluding zero.",
+      "reviewer": "site-review-DTxqxwzHRxfnTp-OP9xkcfcffTXlRRIedTeRPK8kMqQ",
+      "scope": "Entering a cycle entails eventually visiting its named member. The period refers to the full cycle. The named member is a value.",
+      "source_statement": "Let $L_0=2$, $L_1=1$ and $L_{i+2}=L_{i+1}+L_i$. Write a positive integer $n$ as a sum of Lucas numbers by repeatedly subtracting the largest Lucas number at most the remainder. Its word $w(n)$ has a one in each chosen position $i$, counted from zero at the right, and zeros elsewhere, with no leading zeros. Thus $w(1)=10$ and $w(2)=1$.\n\nIf $w(n)$ ends in zero and deleting that last zero gives the greedy word $w(m)$ of a positive integer $m$, put $F(n)=m$. In every other case put $F(n)=2n$.\n\nFor every positive integer $n$ with $5\\mid n$, is there a nonnegative integer $t$ such that\n$$F^{t}(n)\\in\\{5,70\\}?$$\nHere $F^t$ denotes iteration and $F^0(n)=n$. The two targets lie on the short cycle $5,10,5$ and the cycle of period $122$ through $70$, respectively."
+    },
+    "dependencies": "Natural numbers, finite index lists, recurrence, greatest index search and iteration.",
+    "domains": "The word uses Lucas weights. A final zero may be removed only when the shortened word is itself the greedy representation of its value.",
+    "nonvacuity": "Five and seventy are permitted starts. Ten reaches five after one step.",
+    "preparer": "site-publication-441364bfcd3ec1005b5800c83d6d716578913c3d",
+    "reviewer": "site-review-DTxqxwzHRxfnTp-OP9xkcfcffTXlRRIedTeRPK8kMqQ",
+    "source_sha256": "c27f90d29ae37e06fb364e60a6e9fc70868037703d5322fc30d1e6af60546ef1",
+    "target_digest": "43d25ff21b183bb1b98df9ecb61d9f8bf844b5e21ab4307088893f2d063b454b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Geoffrey Caveney"
+    ],
+    "locator": "Geoffrey Caveney, OEIS A399721, revision six, lines five and six. Second clause of the conjecture, starting values divisible by five.",
+    "path": "README.md",
+    "prior_credit": "Geoffrey Caveney proposed this conjecture in A399308 and restated it in A399721. In Open Math Agents, the finite check by ddanila for the reduction by wesleyfei1 covers starts through twenty thousand. Oceanswave and Zjjj10 contributed results on larger finite ranges and short periods for a scaled map. Boundedness and the remaining cycles are unresolved there.",
+    "revision": "441364bfcd3ec1005b5800c83d6d716578913c3d",
+    "sha256": "c27f90d29ae37e06fb364e60a6e9fc70868037703d5322fc30d1e6af60546ef1"
+  },
+  "source_digest": "c27f90d29ae37e06fb364e60a6e9fc70868037703d5322fc30d1e6af60546ef1",
+  "sources": {
+    "README.md": {
+      "sha256": "c27f90d29ae37e06fb364e60a6e9fc70868037703d5322fc30d1e6af60546ef1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Find\nimport Mathlib.Logic.Function.Iterate\n\ndef caveneyLucas (i : ℕ) : ℕ :=\n  ((fun v : ℕ × ℕ => (v.2, v.1 + v.2))^[i] (2, 1)).1\n\ndef caveneyGreedy : ℕ → ℕ → List ℕ\n  | 0, _ => []\n  | _ + 1, 0 => []\n  | _ + 1, 1 => [1]\n  | _ + 1, 2 => [0]\n  | fuel + 1, m + 3 =>\n    let x := m + 3\n    let i := Nat.findGreatest (fun j => caveneyLucas j ≤ x) x\n    i :: caveneyGreedy fuel (x - caveneyLucas i)\n\ndef caveneyDigits (x : ℕ) : List ℕ := caveneyGreedy x x\n\ndef caveneyShift (x : ℕ) : Option ℕ :=\n  let digits := caveneyDigits x\n  if 0 ∈ digits then none\n  else\n    let moved := digits.map (fun j => j - 1)\n    let y := (moved.map caveneyLucas).sum\n    if caveneyDigits y = moved then some y else none\n\ndef caveneyStep (x : ℕ) : ℕ := (caveneyShift x).getD (2 * x)\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n → 5 ∣ n →\n    ∃ t : ℕ, caveneyStep^[t] n = 5 ∨ caveneyStep^[t] n = 70\n",
+    "state": "preparing",
+    "target_digest": "43d25ff21b183bb1b98df9ecb61d9f8bf844b5e21ab4307088893f2d063b454b"
+  },
+  "target_id": "proposition"
+}
