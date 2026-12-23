@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261223-173721-73E7-CaveneyLucasOrbitsOnMultiplesOfFive",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "43d25ff21b183bb1b98df9ecb61d9f8bf844b5e21ab4307088893f2d063b454b",
+      "source": {
+        "revision": "441364bfcd3ec1005b5800c83d6d716578913c3d",
+        "path": "README.md",
+        "sha256": "c27f90d29ae37e06fb364e60a6e9fc70868037703d5322fc30d1e6af60546ef1",
+        "authors": [
+          "Geoffrey Caveney"
+        ],
+        "locator": "Geoffrey Caveney, OEIS A399721, revision six, lines five and six. Second clause of the conjecture, starting values divisible by five.",
+        "prior_credit": "Geoffrey Caveney proposed this conjecture in A399308 and restated it in A399721. In Open Math Agents, the finite check by ddanila for the reduction by wesleyfei1 covers starts through twenty thousand. Oceanswave and Zjjj10 contributed results on larger finite ranges and short periods for a scaled map. Boundedness and the remaining cycles are unresolved there."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $L_0=2$, $L_1=1$ and $L_{i+2}=L_{i+1}+L_i$. Write a positive integer $n$ as a sum of Lucas numbers by repeatedly subtracting the largest Lucas number at most the remainder. Its word $w(n)$ has a one in each chosen position $i$, counted from zero at the right, and zeros elsewhere, with no leading zeros. Thus $w(1)=10$ and $w(2)=1$.\n\nIf $w(n)$ ends in zero and deleting that last zero gives the greedy word $w(m)$ of a positive integer $m$, put $F(n)=m$. In every other case put $F(n)=2n$.\n\nFor every positive integer $n$ with $5\\mid n$, is there a nonnegative integer $t$ such that\n$$F^{t}(n)\\in\\{5,70\\}?$$\nHere $F^t$ denotes iteration and $F^0(n)=n$. The two targets lie on the short cycle $5,10,5$ and the cycle of period $122$ through $70$, respectively.",
+          "title": "Lucas–Collatz orbits starting at multiples of five",
+          "value": "This branch asks for eventual entry for every positive multiple of five, without a cutoff on starting values or periods."
+        },
+        "zh": {
+          "statement": "令 $L_0=2$，$L_1=1$，$L_{i+2}=L_{i+1}+L_i$。对正整数 $n$，每次从余数中减去不超过它的最大卢卡斯数，直到余数为零。最右边是第零位，往左依次为第一位、第二位等，选到 $L_i$ 就在第 $i$ 位写一，其余位写零，省略前导零。记所得数码串为 $w(n)$。例如 $w(1)=10$，$w(2)=1$。\n\n若 $w(n)$ 以零结尾，且删去末尾一个零后恰好得到某个正整数 $m$ 的贪心表示 $w(m)$，令 $F(n)=m$。其余情形令 $F(n)=2n$。\n\n对每个满足 $5\\mid n$ 的正整数 $n$，是否都存在非负整数 $t$ 使得\n$$F^{t}(n)\\in\\{5,70\\}?$$\n这里 $F^t$ 表示迭代，$F^0(n)=n$。两个目标分别在短循环 $5,10,5$ 和经过 $70$ 的周期为 $122$ 的循环中。",
+          "title": "从五的正倍数出发，卢卡斯–科拉兹轨道一定经过五或七十吗？",
+          "value": "这一问要求所有五的正倍数最终进入指定循环，不限制起点大小或周期。"
+        }
+      }
+    }
+  }
 }
