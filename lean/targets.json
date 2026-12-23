@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "43d25ff21b183bb1b98df9ecb61d9f8bf844b5e21ab4307088893f2d063b454b",
-      "source": {
-        "revision": "441364bfcd3ec1005b5800c83d6d716578913c3d",
-        "path": "README.md",
-        "sha256": "c27f90d29ae37e06fb364e60a6e9fc70868037703d5322fc30d1e6af60546ef1",
-        "authors": [
-          "Geoffrey Caveney"
-        ],
-        "locator": "Geoffrey Caveney, OEIS A399721, revision six, lines five and six. Second clause of the conjecture, starting values divisible by five.",
-        "prior_credit": "Geoffrey Caveney proposed this conjecture in A399308 and restated it in A399721. In Open Math Agents, the finite check by ddanila for the reduction by wesleyfei1 covers starts through twenty thousand. Oceanswave and Zjjj10 contributed results on larger finite ranges and short periods for a scaled map. Boundedness and the remaining cycles are unresolved there."
-      },
       "reading": {
         "en": {
           "statement": "Let $L_0=2$, $L_1=1$ and $L_{i+2}=L_{i+1}+L_i$. Write a positive integer $n$ as a sum of Lucas numbers by repeatedly subtracting the largest Lucas number at most the remainder. Its word $w(n)$ has a one in each chosen position $i$, counted from zero at the right, and zeros elsewhere, with no leading zeros. Thus $w(1)=10$ and $w(2)=1$.\n\nIf $w(n)$ ends in zero and deleting that last zero gives the greedy word $w(m)$ of a positive integer $m$, put $F(n)=m$. In every other case put $F(n)=2n$.\n\nFor every positive integer $n$ with $5\\mid n$, is there a nonnegative integer $t$ such that\n$$F^{t}(n)\\in\\{5,70\\}?$$\nHere $F^t$ denotes iteration and $F^0(n)=n$. The two targets lie on the short cycle $5,10,5$ and the cycle of period $122$ through $70$, respectively.",
@@ -35,7 +23,43 @@
           "title": "从五的正倍数出发，卢卡斯–科拉兹轨道一定经过五或七十吗？",
           "value": "这一问要求所有五的正倍数最终进入指定循环，不限制起点大小或周期。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Entering a cycle entails eventually visiting its named member. The period refers to the full cycle. The named member is a value.",
+        "correspondence": {
+          "conclusion": "An iterate equals five or seventy.",
+          "correspondence": "The positive weights increase from index two onward. Remainders one and two are handled directly. For a remainder x of at least three no index larger than x can qualify, since the Lucas weight at index j is at least j for positive j by the recurrence. At most n positive subtractions are needed. Occupied indices are stored from largest to smallest. Index zero forbids deletion. Otherwise the shifted list is compared with the greedy indices of its value. Entering a cycle entails eventually visiting its named member. The period refers to the full cycle. The named member is a value.",
+          "definitions": "The word uses Lucas weights. A final zero may be removed only when the shortened word is itself the greedy representation of its value.",
+          "hypotheses": "Positive multiples of five, excluding zero.",
+          "reviewer": "site-review-DTxqxwzHRxfnTp-OP9xkcfcffTXlRRIedTeRPK8kMqQ",
+          "scope": "Entering a cycle entails eventually visiting its named member. The period refers to the full cycle. The named member is a value.",
+          "source_statement": "Let $L_0=2$, $L_1=1$ and $L_{i+2}=L_{i+1}+L_i$. Write a positive integer $n$ as a sum of Lucas numbers by repeatedly subtracting the largest Lucas number at most the remainder. Its word $w(n)$ has a one in each chosen position $i$, counted from zero at the right, and zeros elsewhere, with no leading zeros. Thus $w(1)=10$ and $w(2)=1$.\n\nIf $w(n)$ ends in zero and deleting that last zero gives the greedy word $w(m)$ of a positive integer $m$, put $F(n)=m$. In every other case put $F(n)=2n$.\n\nFor every positive integer $n$ with $5\\mid n$, is there a nonnegative integer $t$ such that\n$$F^{t}(n)\\in\\{5,70\\}?$$\nHere $F^t$ denotes iteration and $F^0(n)=n$. The two targets lie on the short cycle $5,10,5$ and the cycle of period $122$ through $70$, respectively."
+        },
+        "dependencies": "Natural numbers, finite index lists, recurrence, greatest index search and iteration.",
+        "domains": "The word uses Lucas weights. A final zero may be removed only when the shortened word is itself the greedy representation of its value.",
+        "evidence": {
+          "audit_sha256": "1dd5200d181f2c9d0f4ae7dda300831854523b5ce7f8cd40db21476d4d7feda1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1a0fbcf988ea3b549be42108b361ee7c05fb13cbd64a797e216aa0f40eb2efa4"
+        },
+        "nonvacuity": "Five and seventy are permitted starts. Ten reaches five after one step.",
+        "preparer": "site-publication-441364bfcd3ec1005b5800c83d6d716578913c3d",
+        "reviewer": "site-review-DTxqxwzHRxfnTp-OP9xkcfcffTXlRRIedTeRPK8kMqQ",
+        "source_sha256": "c27f90d29ae37e06fb364e60a6e9fc70868037703d5322fc30d1e6af60546ef1",
+        "target_digest": "43d25ff21b183bb1b98df9ecb61d9f8bf844b5e21ab4307088893f2d063b454b"
+      },
+      "source": {
+        "authors": [
+          "Geoffrey Caveney"
+        ],
+        "locator": "Geoffrey Caveney, OEIS A399721, revision six, lines five and six. Second clause of the conjecture, starting values divisible by five.",
+        "path": "README.md",
+        "prior_credit": "Geoffrey Caveney proposed this conjecture in A399308 and restated it in A399721. In Open Math Agents, the finite check by ddanila for the reduction by wesleyfei1 covers starts through twenty thousand. Oceanswave and Zjjj10 contributed results on larger finite ranges and short periods for a scaled map. Boundedness and the remaining cycles are unresolved there.",
+        "revision": "441364bfcd3ec1005b5800c83d6d716578913c3d",
+        "sha256": "c27f90d29ae37e06fb364e60a6e9fc70868037703d5322fc30d1e6af60546ef1"
+      },
+      "state": "ready",
+      "target_digest": "43d25ff21b183bb1b98df9ecb61d9f8bf844b5e21ab4307088893f2d063b454b"
     }
   }
 }
